@@ -1,0 +1,77 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int req[30], n, head, size, i, j, temp;
+    int seek = 0, direction;
+
+    printf("Enter number of requests: ");
+    scanf("%d", &n);
+
+    printf("Enter request sequence:\n");
+
+    for (i = 0; i < n; i++)
+        scanf("%d", &req[i]);
+
+    printf("Enter initial head position: ");
+    scanf("%d", &head);
+
+    printf("Enter disk size: ");
+    scanf("%d", &size);
+
+    printf("Enter direction (0=Left, 1=Right): ");
+    scanf("%d", &direction);
+
+    for (i = 0; i < n; i++)
+        for (j = i + 1; j < n; j++)
+            if (req[i] > req[j])
+            {
+                temp = req[i];
+                req[i] = req[j];
+                req[j] = temp;
+            }
+
+    if (direction == 1)
+    {
+        for (i = 0; i < n; i++)
+            if (req[i] >= head)
+            {
+                seek += abs(head - req[i]);
+                head = req[i];
+            }
+
+        seek += abs(head - (size - 1));
+        head = size - 1;
+
+        for (i = n - 1; i >= 0; i--)
+            if (req[i] < head && req[i] < size - 1)
+            {
+                seek += abs(head - req[i]);
+                head = req[i];
+            }
+    }
+    else
+    {
+        for (i = n - 1; i >= 0; i--)
+            if (req[i] <= head)
+            {
+                seek += abs(head - req[i]);
+                head = req[i];
+            }
+
+        seek += head;
+        head = 0;
+
+        for (i = 0; i < n; i++)
+            if (req[i] > head)
+            {
+                seek += abs(head - req[i]);
+                head = req[i];
+            }
+    }
+
+    printf("Total Seek Time = %d\n", seek);
+
+    return 0;
+}
