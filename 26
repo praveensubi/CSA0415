@@ -1,0 +1,64 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    FILE *fp;
+    char name[30];
+    int choice;
+
+    while (1)
+    {
+        printf("\n1.Create 2.Write 3.Read 4.Delete 5.Exit\n");
+        scanf("%d", &choice);
+
+        if (choice == 5)
+            break;
+
+        printf("Enter filename: ");
+        scanf("%29s", name);
+
+        if (choice == 1)
+        {
+            fp = fopen(name, "w");
+            if (fp != NULL)
+            {
+                printf("File created\n");
+                fclose(fp);
+            }
+        }
+        else if (choice == 2)
+        {
+            fp = fopen(name, "a");
+
+            if (fp != NULL)
+            {
+                fprintf(fp, "Hello File Management\n");
+                fclose(fp);
+                printf("Data written\n");
+            }
+        }
+        else if (choice == 3)
+        {
+            char ch;
+            fp = fopen(name, "r");
+
+            if (fp != NULL)
+            {
+                while ((ch = fgetc(fp)) != EOF)
+                    putchar(ch);
+
+                fclose(fp);
+            }
+        }
+        else if (choice == 4)
+        {
+            if (remove(name) == 0)
+                printf("File deleted\n");
+            else
+                printf("Delete failed\n");
+        }
+    }
+
+    return 0;
+}
