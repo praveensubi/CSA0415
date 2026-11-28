@@ -1,0 +1,61 @@
+#include <stdio.h>
+
+int main()
+{
+    int at[10], bt[10], p[10], wt[10], tat[10];
+    int n, i, j, temp, time = 0, completed = 0;
+    int done[10] = {0};
+    float avgwt = 0, avgtat = 0;
+
+    printf("Enter number of processes: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        p[i] = i + 1;
+        printf("Enter arrival and burst time: ");
+        scanf("%d%d", &at[i], &bt[i]);
+    }
+
+    while (completed < n)
+    {
+        int pos = -1;
+
+        for (i = 0; i < n; i++)
+        {
+            if (!done[i] && at[i] <= time)
+            {
+                if (pos == -1 || bt[i] < bt[pos])
+                    pos = i;
+            }
+        }
+
+        if (pos == -1)
+        {
+            time++;
+            continue;
+        }
+
+        wt[pos] = time - at[pos];
+        time += bt[pos];
+        tat[pos] = time - at[pos];
+
+        done[pos] = 1;
+        completed++;
+    }
+
+    printf("\nP\tWT\tTAT\n");
+
+    for (i = 0; i < n; i++)
+    {
+        avgwt += wt[i];
+        avgtat += tat[i];
+
+        printf("P%d\t%d\t%d\n", p[i], wt[i], tat[i]);
+    }
+
+    printf("Average WT = %.2f\n", avgwt / n);
+    printf("Average TAT = %.2f\n", avgtat / n);
+
+    return 0;
+}
