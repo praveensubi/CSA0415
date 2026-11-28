@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <sys/stat.h>
+
+int main()
+{
+    char filename[50];
+    struct stat st;
+
+    printf("Enter filename: ");
+    scanf("%49s", filename);
+
+    if (stat(filename, &st) == 0)
+    {
+        printf("File Permissions:\n");
+
+        printf("Owner Read: %s\n",
+               (st.st_mode & S_IRUSR) ? "Yes" : "No");
+
+        printf("Owner Write: %s\n",
+               (st.st_mode & S_IWUSR) ? "Yes" : "No");
+
+        printf("Owner Execute: %s\n",
+               (st.st_mode & S_IXUSR) ? "Yes" : "No");
+
+        printf("Group Read: %s\n",
+               (st.st_mode & S_IRGRP) ? "Yes" : "No");
+
+        printf("Group Write: %s\n",
+               (st.st_mode & S_IWGRP) ? "Yes" : "No");
+
+        printf("Others Read: %s\n",
+               (st.st_mode & S_IROTH) ? "Yes" : "No");
+
+        printf("Others Write: %s\n",
+               (st.st_mode & S_IWOTH) ? "Yes" : "No");
+    }
+    else
+    {
+        printf("File not found\n");
+    }
+
+    return 0;
+}
